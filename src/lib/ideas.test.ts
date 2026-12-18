@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { IdeaStore, TITLE_MAX, validateIdea, voteLabel } from "./ideas";
+import { filterIdeas, IdeaStore, TITLE_MAX, validateIdea, voteLabel } from "./ideas";
 
 describe("IdeaStore", () => {
   test("lists the most-voted idea first, and the newer one first on a tie", () => {
@@ -30,6 +30,26 @@ describe("validateIdea", () => {
     expect(validateIdea({ title: "  ", description: "", author: "" })).toBe("Give your idea a title.");
     expect(validateIdea({ title: "x".repeat(TITLE_MAX + 1), description: "", author: "" })).toContain("under");
     expect(validateIdea({ title: "Fine", description: "", author: "" })).toBeNull();
+  });
+});
+
+describe("filterIdeas", () => {
+  const store = new IdeaStore([]);
+  const first = store.add({ title: "Dark mode", description: "", author: "Mia" });
+  const second = store.add({ title: "Themes", description: "Add a DARK palette", author: "Leo" });
+  const third = store.add({ title: "Export", description: "Save as CSV", author: "Dark" });
+  const ideas = [first, second, third];
+
+  test("matches partial titles and descriptions case-insensitively in list order", () => {
+    expect(filterIdeas(ideas, "aRk")).toEqual([first, second]);
+  });
+
+  test("returns the full list for an empty query", () => {
+    expect(filterIdeas(ideas, "")).toEqual(ideas);
+  });
+
+  test("returns no matches for an author alone", () => {
+    expect(filterIdeas(ideas, "Mia")).toEqual([]);
   });
 });
 
