@@ -57,6 +57,8 @@ button {
 
 button:disabled { opacity: 0.6; cursor: default; }
 
+.idea-search { width: 100%; margin-bottom: 12px; }
+.idea-search + [role="status"] { overflow-wrap: anywhere; }
 .ideas { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .idea { display: flex; gap: 14px; align-items: flex-start; }
 .vote { background: #eef; color: var(--accent); padding: 6px 10px; }

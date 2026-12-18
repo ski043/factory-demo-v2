@@ -107,8 +107,15 @@ export function validateComment(input: NewComment): string | null {
   return null;
 }
 
+export function filterIdeas(ideas: readonly Idea[], query: string): Idea[] {
+  const term = query.toLowerCase();
+  return ideas.filter((idea) =>
+    idea.title.toLowerCase().includes(term) || idea.description.toLowerCase().includes(term)
+  );
+}
+
 export function voteLabel(votes: number): string {
-  return `${votes} votes`;
+  return `${votes} ${votes === 1 ? "vote" : "votes"}`;
 }
 
 const globalStore = globalThis as unknown as { ideaStore?: IdeaStore };

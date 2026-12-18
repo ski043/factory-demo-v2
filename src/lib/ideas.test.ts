@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { COMMENT_MAX, IdeaStore, TITLE_MAX, validateComment, validateIdea, voteLabel } from "./ideas";
+import { COMMENT_MAX, filterIdeas, IdeaStore, TITLE_MAX, validateComment, validateIdea, voteLabel } from "./ideas";
 
 describe("IdeaStore", () => {
   test("lists the most-voted idea first, and the newer one first on a tie", () => {
@@ -33,9 +33,31 @@ describe("validateIdea", () => {
   });
 });
 
+describe("filterIdeas", () => {
+  const store = new IdeaStore([]);
+  const first = store.add({ title: "Dark mode", description: "", author: "Mia" });
+  const second = store.add({ title: "Themes", description: "Add a DARK palette", author: "Leo" });
+  const third = store.add({ title: "Export", description: "Save as CSV", author: "Dark" });
+  const ideas = [first, second, third];
+
+  test("matches partial titles and descriptions case-insensitively in list order", () => {
+    expect(filterIdeas(ideas, "aRk")).toEqual([first, second]);
+  });
+
+  test("returns the full list for an empty query", () => {
+    expect(filterIdeas(ideas, "")).toEqual(ideas);
+  });
+
+  test("returns no matches for an author alone", () => {
+    expect(filterIdeas(ideas, "Mia")).toEqual([]);
+  });
+});
+
 describe("voteLabel", () => {
   test("counts votes", () => {
     expect(voteLabel(0)).toBe("0 votes");
+    expect(voteLabel(1)).toBe("1 vote");
+    expect(voteLabel(2)).toBe("2 votes");
     expect(voteLabel(12)).toBe("12 votes");
   });
 });
