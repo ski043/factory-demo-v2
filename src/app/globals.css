@@ -63,3 +63,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 .idea { display: flex; gap: 14px; align-items: flex-start; }
 .vote { background: #eef; color: var(--accent); padding: 6px 10px; }
 .body { flex: 1; }
+
+.comments { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.comment p { margin: 0; }
+.comment-form { display: grid; gap: 8px; }
+.comment-form .row { display: flex; gap: 8px; }
+.comment-form .row input { flex: 1; min-width: 0; }
