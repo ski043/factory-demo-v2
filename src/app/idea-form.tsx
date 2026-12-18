@@ -1,10 +1,10 @@
 "use client";
 
 import { useActionState } from "react";
-import { addIdea, type AddIdeaState } from "./actions";
+import { addIdea, type FormState } from "./actions";
 import { DESCRIPTION_MAX, TITLE_MAX } from "@/lib/ideas";
 
-const initial: AddIdeaState = { error: null };
+const initial: FormState = { error: null };
 
 export function IdeaForm() {
   const [state, action, pending] = useActionState(addIdea, initial);

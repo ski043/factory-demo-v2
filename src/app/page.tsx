@@ -1,8 +1,13 @@
 import { store, voteLabel } from "@/lib/ideas";
 import { upvoteIdea } from "./actions";
+import { CommentForm } from "./comment-form";
 import { IdeaForm } from "./idea-form";
 
 export const dynamic = "force-dynamic";
+
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
 
 export default function Home() {
   const ideas = store.list();
@@ -24,8 +29,17 @@ export default function Home() {
               <h3>{idea.title}</h3>
               {idea.description && <p>{idea.description}</p>}
               <p className="muted small">
-                {voteLabel(idea.votes)} · by {idea.author} · {new Date(idea.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                {voteLabel(idea.votes)} · by {idea.author} · {shortDate(idea.createdAt)}
               </p>
+              <section className="comments" aria-label={`Comments on ${idea.title}`}>
+                {store.commentsFor(idea.id).map((comment) => (
+                  <div key={comment.id} className="comment">
+                    <p>{comment.text}</p>
+                    <p className="muted small">{comment.author} · {shortDate(comment.createdAt)}</p>
+                  </div>
+                ))}
+                <CommentForm ideaId={idea.id} ideaTitle={idea.title} />
+              </section>
             </div>
           </li>
         ))}
