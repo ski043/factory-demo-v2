@@ -69,7 +69,7 @@ export function validateIdea(input: NewIdea): string | null {
 }
 
 export function voteLabel(votes: number): string {
-  return `${votes} votes`;
+  return `${votes} ${votes === 1 ? "vote" : "votes"}`;
 }
 
 const globalStore = globalThis as unknown as { ideaStore?: IdeaStore };

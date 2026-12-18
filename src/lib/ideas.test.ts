@@ -36,6 +36,8 @@ describe("validateIdea", () => {
 describe("voteLabel", () => {
   test("counts votes", () => {
     expect(voteLabel(0)).toBe("0 votes");
+    expect(voteLabel(1)).toBe("1 vote");
+    expect(voteLabel(2)).toBe("2 votes");
     expect(voteLabel(12)).toBe("12 votes");
   });
 });
