@@ -1,0 +1,13 @@
+{
+  "runtimes": {
+    "node": "24"
+  },
+  "setup": [
+    "npm ci"
+  ],
+  "checks": {
+    "test": "npm test",
+    "typecheck": "npm run typecheck",
+    "build": "npm run build"
+  }
+}
